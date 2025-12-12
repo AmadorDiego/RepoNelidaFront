@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-MX">
+    <head>
+        <meta charset="UTF-8" />
+        <link href="/light-icon.svg" rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+        <link href="/dark-icon.svg" rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+        <link rel="stylesheet" href="/src/index.css" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lux</title>
+
+        <script>
+            ;(function () {
+                const theme = localStorage.getItem('heroui-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                if (theme === 'dark') document.documentElement.classList.add('dark')
+            })()
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+    </body>
+</html>
